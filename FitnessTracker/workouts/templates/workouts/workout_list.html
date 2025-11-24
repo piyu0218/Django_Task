@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Workouts</title>
+</head>
+<body>
+<h1>Your Workouts</h1>
+<a href="{% url 'add_workout' %}">Add Workout</a>
+
+<ul>
+{% for workout in workouts %}
+    <li>
+        <strong>{{ workout.exercise_name }}</strong> - 
+        {{ workout.duration }} min - {{ workout.calories_burned }} kcal - {{ workout.date }}
+        <a href="{% url 'delete_workout' workout.pk %}">Delete</a>
+    </li>
+{% empty %}
+    <p>No workouts logged yet.</p>
+{% endfor %}
+</ul>
+</body>
+</html>

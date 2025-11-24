@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        margin: 40px;
+    }
+    .container{
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;;
+    }
+
+    h1{
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    form p{
+        margin-bottom: 12px;
+    }
+
+    input, textarea, select{
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    button{
+        background: #4CAF50;
+        color: white;
+        padding: 8px 14px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+        display: block;
+        margin: auto;
+    }
+
+    button:hover{
+        background: #45a049;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add a New Expense</h1>
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    
+</body>
+</html>

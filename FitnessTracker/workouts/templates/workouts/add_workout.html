@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Workout</title>
+</head>
+<body>
+<h1>Add New Workout</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Workout</button>
+</form>
+<a href="{% url 'workout_list' %}">Back to Workouts</a>
+</body>
+</html>

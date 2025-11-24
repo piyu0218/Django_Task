@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Vehicle</title>
+</head>
+<body>
+
+<h2>Update Vehicle Details</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="vehicle_number" value="{{ veh.vehicle_number }}" required><br><br>
+    <input type="text" name="model" value="{{ veh.model }}" required><br><br>
+    <input type="text" name="brand" value="{{ veh.brand }}" required><br><br>
+    <input type="number" name="price" value="{{ veh.price }}" required><br><br>
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>

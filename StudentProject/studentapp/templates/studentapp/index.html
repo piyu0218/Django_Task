@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student CRUD – Home</title>
+</head>
+<body>
+
+<h2>Student CRUD — Create & Read</h2>
+
+<!-- Create / Add Student Form -->
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Enter Name" required><br><br>
+    <input type="email" name="email" placeholder="Enter Email" required><br><br>
+    <input type="number" name="age" placeholder="Enter Age" required><br><br>
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<!-- Read / Display Students -->
+<table border="1" width="60%">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Action</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.age }}</td>
+        <td>
+            <a href="/update/{{ s.id }}">Edit</a> |
+            <a href="/delete/{{ s.id }}" onclick="return confirm('Are you sure?');">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

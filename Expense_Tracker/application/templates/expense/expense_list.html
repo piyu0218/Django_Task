@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f9f9f9;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            background: #2196F3;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .add-btn:hover {
+            background: #1976d2;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        a button {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        a[href*="update"] button {
+            background: #4CAF50;
+        }
+
+        a[href*="update"] button:hover {
+            background: #45a049;
+        }
+
+        a[href*="delete"] button {
+            background: #f44336;
+        }
+
+        a[href*="delete"] button:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <h1>Expense List</h1>
+
+    <div class="top-bar">
+        <a href="{% url 'expense_create' %}" class="add-btn">+ Add Expense</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Payment Method</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.title }}</td>
+            <td>{{ expense.amount }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.description }}</td>
+            <td>{{ expense.payment_method }}</td>
+            <td>{{ expense.date }}</td>
+            <td>
+                <a href="{% url 'expense_update' expense.pk %}"><button>Edit</button></a>
+                <a href="{% url 'expense_delete' expense.pk %}"><button>Delete</button></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align: center; font-style: italic; color: #555;">No expenses available</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
